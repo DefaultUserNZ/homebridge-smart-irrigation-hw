@@ -1,0 +1,92 @@
+{
+  "private": false,
+  "displayName": "Homebridge Smart Irrigation",
+  "name": "homebridge-smart-irrigation",
+  "version": "2.0.0",
+  "description": "Adaptive (evapotranspiration) multi-zone irrigation for HomeKit that drives real valves: Zigbee (Zigbee2MQTT, deCONZ), WiFi (Tuya, Shelly, Tasmota, Sonoff DIY, MQTT, HTTP) or Bluetooth LE. Fork of homebridge-smart-irrigation 1.7.2.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DefaultUserNZ/homebridge-smart-irrigation-hw.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DefaultUserNZ/homebridge-smart-irrigation-hw/issues"
+  },
+  "homepage": "https://github.com/DefaultUserNZ/homebridge-smart-irrigation-hw#readme",
+  "engines": {
+    "homebridge": ">=1.3.0",
+    "node": ">=18.0.0"
+  },
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "discover": "node bin/discover.js"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "irrigation",
+    "sprinkler",
+    "adaptive",
+    "weather",
+    "climate",
+    "valve",
+    "homekit",
+    "evapotranspiration",
+    "watering",
+    "pushover",
+    "pushcut",
+    "ETo",
+    "control",
+    "outdoor",
+    "dummy",
+    "garden",
+    "automation",
+    "email",
+    "zigbee",
+    "zigbee2mqtt",
+    "tuya",
+    "shelly",
+    "tasmota",
+    "sonoff",
+    "bluetooth",
+    "ble"
+  ],
+  "author": {
+    "name": "Mayank Tandon"
+  },
+  "dependencies": {
+    "got": ">=11.8.5",
+    "mqtt": "^5.10.0",
+    "node-persist": ">=3.1.0",
+    "node-schedule": ">=2.1.0",
+    "nodemailer": ">=6.6.5",
+    "pushover-js": ">=1.3.1"
+  },
+  "optionalDependencies": {
+    "@abandonware/noble": "^1.9.2-26",
+    "tuyapi": "^7.7.1"
+  },
+  "bin": {
+    "smart-irrigation-discover": "bin/discover.js"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "bin",
+    "config.schema.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "devDependencies": {
+    "aedes": "^0.51.3",
+    "hap-nodejs": "^0.12.3"
+  },
+  "contributors": [
+    {
+      "name": "DefaultUserNZ",
+      "url": "https://github.com/DefaultUserNZ"
+    }
+  ]
+}

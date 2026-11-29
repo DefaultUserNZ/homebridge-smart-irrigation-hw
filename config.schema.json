@@ -1,0 +1,2716 @@
+{
+  "pluginAlias": "SmartSprinklers",
+  "headerDisplay": "Homebridge plugin for climate based adaptive irrigation sprinkler control. Default [values][range] mentioned in description.",
+  "footerDisplay": "Please visit https://github.com/MTry/homebridge-smart-irrigation for more details.<br> Created by Mayank Tandon - @MTry",
+  "pluginType": "accessory",
+  "singular": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "accessory": {
+        "default": "SmartSprinklers",
+        "type": "string"
+      },
+      "name": {
+        "title": "Accessory Name:",
+        "description": "Name for the accessory [Irrigation]",
+        "type": "string",
+        "required": true,
+        "default": "Irrigation"
+      },
+      "verbosed": {
+        "title": "Verbose Climate data",
+        "description": "Enable for more detailed display. [true]",
+        "type": "boolean",
+        "required": false,
+        "default": true
+      },
+      "masterDisable": {
+        "title": "Disable scheduling",
+        "description": "Disable scheduling irrigation. [false]",
+        "type": "boolean",
+        "required": false,
+        "default": false
+      },
+      "exposeControls": {
+        "title": "Expose Controls",
+        "description": "Expose Controls to Home App. [true]",
+        "type": "boolean",
+        "required": false,
+        "default": true
+      },
+      "recheckTime": {
+        "title": "Recheck Time",
+        "description": "Reassess - minutes before runtime.[None]",
+        "type": "number",
+        "default": 0,
+        "enum": [
+          15,
+          30,
+          60
+        ]
+      },
+      "latitude": {
+        "title": "Latitude:",
+        "description": "Enter the latitude in decimals including '-' if in the southern hemisphere. [-90 - 90]",
+        "type": "number",
+        "required": true,
+        "minimum": -90,
+        "maximum": 90,
+        "default": 0.0
+      },
+      "longitude": {
+        "title": "Longitude:",
+        "description": "Enter the longitude in decimals. [-180 - 180]",
+        "type": "number",
+        "required": true,
+        "minimum": -180,
+        "maximum": 180,
+        "default": 0.0
+      },
+      "altitude": {
+        "title": "Altitude:",
+        "description": "Enter the altitude in meters. [0-10000m]",
+        "type": "number",
+        "required": true,
+        "minimum": 0,
+        "maximum": 10000,
+        "default": 0.0
+      },
+      "keyAPI": {
+        "title": "API Key:",
+        "description": "Enter your OpenWeatherMap API Key.",
+        "type": "string",
+        "placeholder": "Your OWM Key",
+        "required": true
+      },
+      "cycles": {
+        "title": "Cycles per zone:",
+        "description": "Number of cycles per zone (watering is spread between cycles). [2][1 - 5]",
+        "type": "number",
+        "required": false,
+        "minimum": 1,
+        "maximum": 5,
+        "default": 2
+      },
+      "sunriseOffset": {
+        "title": "Sunrise Offest:",
+        "description": "Minutes before the sunrise watering should get over by. [0]",
+        "type": "number",
+        "required": false,
+        "minimum": -1440,
+        "maximum": 1440,
+        "default": 0
+      },
+      "lowThreshold": {
+        "title": "Low Threshold Temperature:",
+        "description": "Skip scheduling when forecasted minimum temperature falls below this. [5°C][0°C - 20°C]",
+        "type": "number",
+        "required": false,
+        "minimum": 0,
+        "maximum": 20,
+        "default": 5
+      },
+      "highThreshold": {
+        "title": "High Threshold Temperature:",
+        "description": "Skip scheduling when forecasted maximum temperature stays below this. [10°C][5°C - 30°C]",
+        "type": "number",
+        "required": false,
+        "minimum": 5,
+        "maximum": 30,
+        "default": 10
+      },
+      "emailEnable": {
+        "title": "Enable",
+        "description": "Enable Notifications",
+        "type": "boolean",
+        "required": false,
+        "default": false
+      },
+      "senderName": {
+        "title": "Sender Name:",
+        "type": "string",
+        "required": true,
+        "default": "💦 Irrigation Control"
+      },
+      "senderEmail": {
+        "title": "Sender Email ID:",
+        "type": "string",
+        "pattern": "^\\S+@\\S+$",
+        "required": true,
+        "placeholder": "abc@xyz.com"
+      },
+      "sendTo": {
+        "title": "Receiver Email ID:",
+        "type": "string",
+        "pattern": "^\\S+@\\S+$",
+        "required": true,
+        "placeholder": "abc@xyz.com"
+      },
+      "smtpHost": {
+        "title": "SMTP Host:",
+        "type": "string",
+        "required": true,
+        "placeholder": "hostname"
+      },
+      "smtpPort": {
+        "title": "SMTP Port:",
+        "type": "number",
+        "required": true,
+        "default": 587
+      },
+      "portSecure": {
+        "title": "Secure Port",
+        "type": "boolean",
+        "required": false,
+        "default": false
+      },
+      "userID": {
+        "title": "SMTP Username:",
+        "type": "string",
+        "required": true,
+        "placeholder": "username"
+      },
+      "userPwd": {
+        "title": "SMTP Password:",
+        "type": "string",
+        "required": true,
+        "placeholder": "password"
+      },
+      "pushEnable": {
+        "title": "Enable",
+        "description": "Enable Push Notifications",
+        "type": "boolean",
+        "required": false,
+        "default": false
+      },
+      "userPO": {
+        "title": "User Key:",
+        "type": "string",
+        "required": true,
+        "placeholder": "User key"
+      },
+      "tokenPO": {
+        "title": "Application Token:",
+        "type": "string",
+        "required": true,
+        "placeholder": "App token"
+      },
+      "devicePO": {
+        "title": "Receiving Device(s):",
+        "type": "string",
+        "placeholder": "devices"
+      },
+      "priorityPO": {
+        "title": "Message Priority:",
+        "type": "integer",
+        "default": 0,
+        "required": false,
+        "oneOf": [
+          {
+            "title": "Lowest (-2)",
+            "enum": [
+              -2
+            ]
+          },
+          {
+            "title": "Low (-1)",
+            "enum": [
+              -1
+            ]
+          },
+          {
+            "title": "Normal (0)",
+            "enum": [
+              0
+            ]
+          },
+          {
+            "title": "High (1)",
+            "enum": [
+              1
+            ]
+          },
+          {
+            "title": "Emergency (2)",
+            "enum": [
+              2
+            ]
+          }
+        ]
+      },
+      "soundPO": {
+        "title": "Notification Sound:",
+        "type": "string",
+        "default": "pushover",
+        "oneOf": [
+          {
+            "title": "pushover",
+            "enum": [
+              "pushover"
+            ]
+          },
+          {
+            "title": "bike",
+            "enum": [
+              "bike"
+            ]
+          },
+          {
+            "title": "bugle",
+            "enum": [
+              "bugle"
+            ]
+          },
+          {
+            "title": "cashregister",
+            "enum": [
+              "cashregister"
+            ]
+          },
+          {
+            "title": "classical",
+            "enum": [
+              "classical"
+            ]
+          },
+          {
+            "title": "cosmic",
+            "enum": [
+              "cosmic"
+            ]
+          },
+          {
+            "title": "falling",
+            "enum": [
+              "falling"
+            ]
+          },
+          {
+            "title": "gamelan",
+            "enum": [
+              "gamelan"
+            ]
+          },
+          {
+            "title": "incoming",
+            "enum": [
+              "incoming"
+            ]
+          },
+          {
+            "title": "intermission",
+            "enum": [
+              "intermission"
+            ]
+          },
+          {
+            "title": "magic",
+            "enum": [
+              "magic"
+            ]
+          },
+          {
+            "title": "mechanical",
+            "enum": [
+              "mechanical"
+            ]
+          },
+          {
+            "title": "pianobar",
+            "enum": [
+              "pianobar"
+            ]
+          },
+          {
+            "title": "siren",
+            "enum": [
+              "siren"
+            ]
+          },
+          {
+            "title": "spacealarm",
+            "enum": [
+              "spacealarm"
+            ]
+          },
+          {
+            "title": "tugboat",
+            "enum": [
+              "tugboat"
+            ]
+          },
+          {
+            "title": "alien",
+            "enum": [
+              "alien"
+            ]
+          },
+          {
+            "title": "climb",
+            "enum": [
+              "climb"
+            ]
+          },
+          {
+            "title": "persistent",
+            "enum": [
+              "persistent"
+            ]
+          },
+          {
+            "title": "echo",
+            "enum": [
+              "echo"
+            ]
+          },
+          {
+            "title": "updown",
+            "enum": [
+              "updown"
+            ]
+          },
+          {
+            "title": "vibrate",
+            "enum": [
+              "vibrate"
+            ]
+          },
+          {
+            "title": "none",
+            "enum": [
+              "none"
+            ]
+          }
+        ]
+      },
+      "pcEnable": {
+        "title": "Enable",
+        "description": "Enable Pushcut Notifications",
+        "type": "boolean",
+        "required": false,
+        "default": false
+      },
+      "pcKey": {
+        "title": "API Key:",
+        "type": "string",
+        "required": true,
+        "placeholder": "API key"
+      },
+      "pcDevices": {
+        "title": "Pushcut Devices(leave blank for all):",
+        "type": "string",
+        "required": false,
+        "placeholder": "device1,device2,...",
+        "description": "Device list seperated by comma - WITHOUT SPACE after comma!"
+      },
+      "pcWeatherChecked": {
+        "title": "Weather Checked Notification:",
+        "type": "string",
+        "required": true,
+        "placeholder": "Weather Checked Notification"
+      },
+      "pcWeatherCheckedSound": {
+        "title": "Notification Sound:",
+        "type": "string",
+        "default": "system",
+        "oneOf": [
+          {
+            "title": "vibrateOnly",
+            "enum": [
+              "vibrateOnly"
+            ]
+          },
+          {
+            "title": "system",
+            "enum": [
+              "system"
+            ]
+          },
+          {
+            "title": "subtle",
+            "enum": [
+              "subtle"
+            ]
+          },
+          {
+            "title": "question",
+            "enum": [
+              "question"
+            ]
+          },
+          {
+            "title": "jobDone",
+            "enum": [
+              "jobDone"
+            ]
+          },
+          {
+            "title": "problem",
+            "enum": [
+              "problem"
+            ]
+          },
+          {
+            "title": "loud",
+            "enum": [
+              "loud"
+            ]
+          },
+          {
+            "title": "lasers",
+            "enum": [
+              "lasers"
+            ]
+          }
+        ]
+      },
+      "pcWateringStart": {
+        "title": "Watering Start Notification:",
+        "type": "string",
+        "required": false,
+        "placeholder": "Watering Start Notification"
+      },
+      "pcWateringStartSound": {
+        "title": "Notification Sound:",
+        "type": "string",
+        "default": "system",
+        "oneOf": [
+          {
+            "title": "vibrateOnly",
+            "enum": [
+              "vibrateOnly"
+            ]
+          },
+          {
+            "title": "system",
+            "enum": [
+              "system"
+            ]
+          },
+          {
+            "title": "subtle",
+            "enum": [
+              "subtle"
+            ]
+          },
+          {
+            "title": "question",
+            "enum": [
+              "question"
+            ]
+          },
+          {
+            "title": "jobDone",
+            "enum": [
+              "jobDone"
+            ]
+          },
+          {
+            "title": "problem",
+            "enum": [
+              "problem"
+            ]
+          },
+          {
+            "title": "loud",
+            "enum": [
+              "loud"
+            ]
+          },
+          {
+            "title": "lasers",
+            "enum": [
+              "lasers"
+            ]
+          }
+        ]
+      },
+      "pcWateringEnd": {
+        "title": "Watering End Notification:",
+        "type": "string",
+        "required": false,
+        "placeholder": "Watering End Notification"
+      },
+      "pcWateringEndSound": {
+        "title": "Notification Sound:",
+        "type": "string",
+        "default": "jobDone",
+        "oneOf": [
+          {
+            "title": "vibrateOnly",
+            "enum": [
+              "vibrateOnly"
+            ]
+          },
+          {
+            "title": "system",
+            "enum": [
+              "system"
+            ]
+          },
+          {
+            "title": "subtle",
+            "enum": [
+              "subtle"
+            ]
+          },
+          {
+            "title": "question",
+            "enum": [
+              "question"
+            ]
+          },
+          {
+            "title": "jobDone",
+            "enum": [
+              "jobDone"
+            ]
+          },
+          {
+            "title": "problem",
+            "enum": [
+              "problem"
+            ]
+          },
+          {
+            "title": "loud",
+            "enum": [
+              "loud"
+            ]
+          },
+          {
+            "title": "lasers",
+            "enum": [
+              "lasers"
+            ]
+          }
+        ]
+      },
+      "JanRad": {
+        "type": "number",
+        "title": "January",
+        "default": 6
+      },
+      "FebRad": {
+        "type": "number",
+        "title": "February",
+        "default": 6
+      },
+      "MarRad": {
+        "type": "number",
+        "title": "March",
+        "default": 6
+      },
+      "AprRad": {
+        "type": "number",
+        "title": "April",
+        "default": 6
+      },
+      "MayRad": {
+        "type": "number",
+        "title": "May",
+        "default": 6
+      },
+      "JunRad": {
+        "type": "number",
+        "title": "June",
+        "default": 6
+      },
+      "JulRad": {
+        "type": "number",
+        "title": "July",
+        "default": 6
+      },
+      "AugRad": {
+        "type": "number",
+        "title": "August",
+        "default": 6
+      },
+      "SepRad": {
+        "type": "number",
+        "title": "September",
+        "default": 6
+      },
+      "OctRad": {
+        "type": "number",
+        "title": "October",
+        "default": 6
+      },
+      "NovRad": {
+        "type": "number",
+        "title": "November",
+        "default": 6
+      },
+      "DecRad": {
+        "type": "number",
+        "title": "December",
+        "default": 6
+      },
+      "zones": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "zoneName": {
+              "title": "Zone Name",
+              "type": "string",
+              "maxLength": 16,
+              "placeholder": "zone name"
+            },
+            "enabled": {
+              "title": "Zone Enabled",
+              "type": "boolean",
+              "description": "Enable Zone [true]",
+              "default": true
+            },
+            "adaptive": {
+              "title": "Adaptive",
+              "type": "boolean",
+              "description": "Climate Adaptive Zone [true]",
+              "default": true
+            },
+            "rainFactoring": {
+              "title": "Rain Factor",
+              "type": "boolean",
+              "description": "Factor rain & respect threshold [true]",
+              "default": true
+            },
+            "defDuration": {
+              "title": "Default Time",
+              "type": "number",
+              "description": "Default zone duration in minutes [20][0-60]",
+              "default": 20,
+              "maximum": 180,
+              "exclusiveMinimum": 0
+            },
+            "maxDuration": {
+              "title": "Max Time",
+              "type": "number",
+              "description": "Maximum duration settable in minutes [30][0-60]",
+              "default": 30,
+              "maximum": 180,
+              "exclusiveMinimum": 0
+            },
+            "rainThreshold": {
+              "title": "Rain Threshold",
+              "type": "number",
+              "description": "Rain Threshold [2.5][0<-100]",
+              "default": 2.5,
+              "maximum": 100,
+              "exclusiveMinimum": 0
+            },
+            "tweakFactor": {
+              "title": "Tweak Factor",
+              "type": "number",
+              "description": "Tweak proposed watring in % [100][0<-200]",
+              "default": 100,
+              "maximum": 200,
+              "exclusiveMinimum": 0
+            },
+            "dripLPH": {
+              "title": "Drip LPH",
+              "type": "number",
+              "description": "Drip emmiter LPH",
+              "default": 2,
+              "exclusiveMinimum": 0
+            },
+            "dripNos": {
+              "title": "Drip Nos",
+              "type": "number",
+              "description": "Number of drip emmiters",
+              "default": 1,
+              "exclusiveMinimum": 0
+            },
+            "dripArea": {
+              "title": "Drip Area",
+              "type": "number",
+              "description": "Irrigation Area sq. meters",
+              "default": 1,
+              "exclusiveMinimum": 0
+            },
+            "efficiency": {
+              "title": "Drip Efficiency",
+              "type": "number",
+              "description": "Irrigation Efficiency % [100][0<-100]",
+              "default": 90,
+              "maximum": 100,
+              "exclusiveMinimum": 0
+            },
+            "cropCoef": {
+              "title": "Crop Coefficient",
+              "type": "number",
+              "description": "Crop Coefficient [1][.1-.9]",
+              "default": 0.5,
+              "maximum": 0.9,
+              "minimum": 0.1
+            },
+            "plantDensity": {
+              "title": "Plant Density",
+              "type": "number",
+              "description": "Plant Density [1][.5-1.3]",
+              "default": 1,
+              "maximum": 1.3,
+              "minimum": 0.5
+            },
+            "expFactor": {
+              "title": "Exposure",
+              "type": "number",
+              "description": "Exposure Factor [1][.5-1.4]",
+              "default": 1,
+              "maximum": 1.4,
+              "minimum": 0.5
+            },
+            "wateringMonths": {
+              "type": "array",
+              "title": "Watering Months",
+              "items": {
+                "type": "string",
+                "title": "Watering Months"
+              },
+              "default": [
+                "Jan",
+                "Feb",
+                "Mar",
+                "Apr",
+                "May",
+                "Jun",
+                "Jul",
+                "Aug",
+                "Sep",
+                "Oct",
+                "Nov",
+                "Dec"
+              ]
+            },
+            "wateringWeekdays": {
+              "type": "array",
+              "title": "Watering Weekdays",
+              "items": {
+                "type": "string",
+                "title": "Watering Days"
+              },
+              "default": [
+                "Sunday",
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday"
+              ]
+            },
+            "device": {
+              "title": "Irrigation device",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "title": "Irrigation device type",
+                  "type": "string",
+                  "default": "virtual",
+                  "oneOf": [
+                    {
+                      "title": "Virtual (HomeKit state only - original behaviour)",
+                      "enum": [
+                        "virtual"
+                      ]
+                    },
+                    {
+                      "title": "Zigbee",
+                      "enum": [
+                        "zigbee"
+                      ]
+                    },
+                    {
+                      "title": "WiFi",
+                      "enum": [
+                        "wifi"
+                      ]
+                    },
+                    {
+                      "title": "Bluetooth LE",
+                      "enum": [
+                        "bluetooth"
+                      ]
+                    }
+                  ]
+                },
+                "protocol": {
+                  "title": "Integration",
+                  "type": "string",
+                  "oneOf": [
+                    {
+                      "title": "Zigbee2MQTT",
+                      "enum": [
+                        "zigbee2mqtt"
+                      ]
+                    },
+                    {
+                      "title": "deCONZ / Phoscon",
+                      "enum": [
+                        "deconz"
+                      ]
+                    },
+                    {
+                      "title": "Tuya Zigbee gateway",
+                      "enum": [
+                        "tuya"
+                      ]
+                    },
+                    {
+                      "title": "Tuya / Smart Life (local, incl. Zigbee via Tuya gateway)",
+                      "enum": [
+                        "tuya"
+                      ]
+                    },
+                    {
+                      "title": "Shelly",
+                      "enum": [
+                        "shelly"
+                      ]
+                    },
+                    {
+                      "title": "Tasmota",
+                      "enum": [
+                        "tasmota"
+                      ]
+                    },
+                    {
+                      "title": "Sonoff DIY / LAN mode",
+                      "enum": [
+                        "sonoff-diy"
+                      ]
+                    },
+                    {
+                      "title": "Generic MQTT",
+                      "enum": [
+                        "mqtt"
+                      ]
+                    },
+                    {
+                      "title": "Generic HTTP",
+                      "enum": [
+                        "http"
+                      ]
+                    },
+                    {
+                      "title": "BLE GATT write",
+                      "enum": [
+                        "gatt"
+                      ]
+                    }
+                  ]
+                },
+                "deviceId": {
+                  "title": "Device ID",
+                  "type": "string",
+                  "description": "Zigbee2MQTT friendly name / IEEE address, deCONZ light id, Tuya device id, or Sonoff deviceid"
+                },
+                "stateProperty": {
+                  "title": "State property",
+                  "type": "string",
+                  "placeholder": "state",
+                  "description": "e.g. state, state_l1, state_l2 for multi-gang relays"
+                },
+                "onValue": {
+                  "title": "ON value",
+                  "type": "string",
+                  "placeholder": "ON"
+                },
+                "offValue": {
+                  "title": "OFF value",
+                  "type": "string",
+                  "placeholder": "OFF"
+                },
+                "useDeviceTimer": {
+                  "title": "Send on_time to the device (hardware auto-off failsafe)",
+                  "type": "boolean",
+                  "default": false
+                },
+                "host": {
+                  "title": "Device IP / hostname",
+                  "type": "string",
+                  "description": "Tuya: leave blank to find the device on the LAN by its ID (survives DHCP address changes)"
+                },
+                "port": {
+                  "title": "Port",
+                  "type": "integer",
+                  "placeholder": 8081
+                },
+                "channel": {
+                  "title": "Relay / outlet number",
+                  "type": "integer",
+                  "description": "Shelly: 0-based. Tasmota: 1-based. Sonoff multi-channel: outlet 0-3 (blank for single)"
+                },
+                "generation": {
+                  "title": "Shelly generation (if auto-detect fails)",
+                  "type": "integer",
+                  "placeholder": 1
+                },
+                "username": {
+                  "title": "Device username",
+                  "type": "string"
+                },
+                "password": {
+                  "title": "Device password",
+                  "type": "string"
+                },
+                "localKey": {
+                  "title": "Tuya local key",
+                  "type": "string",
+                  "description": "For a Zigbee valve on a Tuya gateway: the GATEWAY's local key"
+                },
+                "cid": {
+                  "title": "Zigbee sub-device node id (cid)",
+                  "type": "string",
+                  "description": "Only for Zigbee valves paired to a Tuya Zigbee gateway (e.g. QT-06Z). Device ID / IP / key are then the gateway's."
+                },
+                "invert": {
+                  "title": "Reverse valve state",
+                  "type": "boolean",
+                  "default": false,
+                  "description": "Turn on if water FLOWS when the device reports OFF. Flips what HOOBS/HomeKit show and what is sent, so the tile matches the water. Tuya: the plugin also holds the valve closed and re-closes it if it opens by itself. WARNING: no hardware failsafe when reversed - if HOOBS is down the valve can open when its own run timer ends."
+                },
+                "invertHoldMinutes": {
+                  "title": "Reversed valve: device run length to hold it closed (minutes)",
+                  "type": "integer",
+                  "default": 60
+                },
+                "countdownScale": {
+                  "title": "Countdown unit",
+                  "type": "integer",
+                  "default": 1,
+                  "oneOf": [
+                    {
+                      "title": "seconds",
+                      "enum": [
+                        1
+                      ]
+                    },
+                    {
+                      "title": "minutes",
+                      "enum": [
+                        60
+                      ]
+                    }
+                  ]
+                },
+                "dp": {
+                  "title": "Tuya switch DP",
+                  "type": "integer",
+                  "placeholder": 1
+                },
+                "countdownDp": {
+                  "title": "Tuya countdown DP (hardware failsafe, optional)",
+                  "type": "integer"
+                },
+                "tuyaVersion": {
+                  "title": "Tuya protocol version",
+                  "type": "string",
+                  "placeholder": "3.3",
+                  "oneOf": [
+                    {
+                      "title": "3.1",
+                      "enum": [
+                        "3.1"
+                      ]
+                    },
+                    {
+                      "title": "3.3",
+                      "enum": [
+                        "3.3"
+                      ]
+                    },
+                    {
+                      "title": "3.4",
+                      "enum": [
+                        "3.4"
+                      ]
+                    },
+                    {
+                      "title": "3.5",
+                      "enum": [
+                        "3.5"
+                      ]
+                    }
+                  ]
+                },
+                "commandTopic": {
+                  "title": "Command topic",
+                  "type": "string"
+                },
+                "stateTopic": {
+                  "title": "State topic (optional)",
+                  "type": "string"
+                },
+                "stateJsonKey": {
+                  "title": "State JSON key (optional)",
+                  "type": "string"
+                },
+                "onUrl": {
+                  "title": "ON URL",
+                  "type": "string",
+                  "description": "{seconds} and {minutes} are replaced with the run time"
+                },
+                "offUrl": {
+                  "title": "OFF URL",
+                  "type": "string"
+                },
+                "method": {
+                  "title": "HTTP method",
+                  "type": "string",
+                  "default": "GET",
+                  "oneOf": [
+                    {
+                      "title": "GET",
+                      "enum": [
+                        "GET"
+                      ]
+                    },
+                    {
+                      "title": "POST",
+                      "enum": [
+                        "POST"
+                      ]
+                    },
+                    {
+                      "title": "PUT",
+                      "enum": [
+                        "PUT"
+                      ]
+                    }
+                  ]
+                },
+                "onBody": {
+                  "title": "ON body (optional)",
+                  "type": "string"
+                },
+                "offBody": {
+                  "title": "OFF body (optional)",
+                  "type": "string"
+                },
+                "statusUrl": {
+                  "title": "Status URL (optional)",
+                  "type": "string"
+                },
+                "statusJsonPath": {
+                  "title": "Status JSON path",
+                  "type": "string",
+                  "placeholder": "relay.on"
+                },
+                "statusOnValue": {
+                  "title": "Status value meaning ON",
+                  "type": "string",
+                  "placeholder": "true"
+                },
+                "address": {
+                  "title": "Bluetooth MAC address",
+                  "type": "string",
+                  "placeholder": "a4:c1:38:xx:xx:xx"
+                },
+                "name": {
+                  "title": "Bluetooth advertised name (if no MAC)",
+                  "type": "string"
+                },
+                "serviceUuid": {
+                  "title": "GATT service UUID",
+                  "type": "string"
+                },
+                "characteristicUuid": {
+                  "title": "GATT write characteristic UUID",
+                  "type": "string"
+                },
+                "onPayload": {
+                  "title": "ON payload (hex)",
+                  "type": "string",
+                  "description": "Tokens: {s8} {s16be} {s16le} {s32be} {m8} {m16be} {m16le}"
+                },
+                "offPayload": {
+                  "title": "OFF payload (hex)",
+                  "type": "string"
+                },
+                "writeWithoutResponse": {
+                  "title": "Write without response",
+                  "type": "boolean",
+                  "default": false
+                },
+                "keepConnected": {
+                  "title": "Keep BLE connection open",
+                  "type": "boolean",
+                  "default": false
+                },
+                "notifyUuid": {
+                  "title": "Notify characteristic UUID (optional, for state)",
+                  "type": "string"
+                },
+                "stateOnPayload": {
+                  "title": "Notify payload prefix meaning ON (hex)",
+                  "type": "string"
+                },
+                "stateOffPayload": {
+                  "title": "Notify payload prefix meaning OFF (hex)",
+                  "type": "string"
+                }
+              }
+            },
+            "deviceName": {
+              "title": "Device",
+              "type": "string",
+              "placeholder": "Orchard Valve",
+              "description": "Name of a device in the Devices section. Blank = HomeKit-only zone (no hardware yet)."
+            }
+          },
+          "required": [
+            "zoneName"
+          ]
+        }
+      },
+      "owmVersion": {
+        "title": "OpenWeatherMap One Call version",
+        "type": "string",
+        "default": "3.0",
+        "oneOf": [
+          {
+            "title": "3.0 (current)",
+            "enum": [
+              "3.0"
+            ]
+          },
+          {
+            "title": "2.5 (retired by OWM)",
+            "enum": [
+              "2.5"
+            ]
+          }
+        ]
+      },
+      "mqttUrl": {
+        "title": "MQTT broker URL",
+        "type": "string",
+        "placeholder": "mqtt://192.168.1.20:1883",
+        "description": "Used by Zigbee2MQTT and generic MQTT devices"
+      },
+      "mqttUser": {
+        "title": "MQTT username",
+        "type": "string"
+      },
+      "mqttPass": {
+        "title": "MQTT password",
+        "type": "string"
+      },
+      "z2mBaseTopic": {
+        "title": "Zigbee2MQTT base topic",
+        "type": "string",
+        "default": "zigbee2mqtt"
+      },
+      "deconzHost": {
+        "title": "deCONZ / Phoscon host:port",
+        "type": "string",
+        "placeholder": "192.168.1.50:80"
+      },
+      "deconzApiKey": {
+        "title": "deCONZ API key",
+        "type": "string"
+      },
+      "gateways": {
+        "title": "Gateways",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "title": "Gateway name",
+              "type": "string",
+              "required": true,
+              "placeholder": "Tuya Zigbee Gateway"
+            },
+            "type": {
+              "title": "Gateway type (blank = Tuya)",
+              "type": "string",
+              "oneOf": [
+                {
+                  "title": "Tuya Zigbee gateway (Tuya / Smart Life app)",
+                  "enum": [
+                    "tuya"
+                  ]
+                },
+                {
+                  "title": "Zigbee2MQTT",
+                  "enum": [
+                    "zigbee2mqtt"
+                  ]
+                },
+                {
+                  "title": "deCONZ / Phoscon",
+                  "enum": [
+                    "deconz"
+                  ]
+                },
+                {
+                  "title": "MQTT broker",
+                  "enum": [
+                    "mqtt"
+                  ]
+                }
+              ]
+            },
+            "deviceId": {
+              "title": "Gateway device ID (Tuya)",
+              "type": "string"
+            },
+            "localKey": {
+              "title": "Gateway local key (Tuya)",
+              "type": "string"
+            },
+            "host": {
+              "title": "Gateway IP (optional - blank = find on the LAN)",
+              "type": "string"
+            },
+            "tuyaVersion": {
+              "title": "Tuya protocol version",
+              "type": "string",
+              "oneOf": [
+                {
+                  "title": "3.1",
+                  "enum": [
+                    "3.1"
+                  ]
+                },
+                {
+                  "title": "3.3",
+                  "enum": [
+                    "3.3"
+                  ]
+                },
+                {
+                  "title": "3.4",
+                  "enum": [
+                    "3.4"
+                  ]
+                },
+                {
+                  "title": "3.5",
+                  "enum": [
+                    "3.5"
+                  ]
+                }
+              ]
+            },
+            "mqttUrl": {
+              "title": "MQTT broker URL",
+              "type": "string",
+              "placeholder": "mqtt://192.168.1.20:1883"
+            },
+            "mqttUser": {
+              "title": "MQTT username",
+              "type": "string"
+            },
+            "mqttPass": {
+              "title": "MQTT password",
+              "type": "string"
+            },
+            "z2mBaseTopic": {
+              "title": "Zigbee2MQTT base topic",
+              "type": "string",
+              "placeholder": "zigbee2mqtt"
+            },
+            "deconzHost": {
+              "title": "deCONZ host:port",
+              "type": "string"
+            },
+            "deconzApiKey": {
+              "title": "deCONZ API key",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "devices": {
+        "title": "Devices",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "title": "Bluetooth advertised name (if no MAC)",
+              "type": "string"
+            },
+            "gateway": {
+              "title": "Gateway name",
+              "type": "string",
+              "description": "Name of a gateway above. Leave blank for a stand-alone WiFi / Bluetooth device."
+            },
+            "type": {
+              "title": "Irrigation device type",
+              "type": "string",
+              "oneOf": [
+                {
+                  "title": "Virtual (HomeKit state only - original behaviour)",
+                  "enum": [
+                    "virtual"
+                  ]
+                },
+                {
+                  "title": "Zigbee",
+                  "enum": [
+                    "zigbee"
+                  ]
+                },
+                {
+                  "title": "WiFi",
+                  "enum": [
+                    "wifi"
+                  ]
+                },
+                {
+                  "title": "Bluetooth LE",
+                  "enum": [
+                    "bluetooth"
+                  ]
+                }
+              ]
+            },
+            "protocol": {
+              "title": "Integration",
+              "type": "string",
+              "oneOf": [
+                {
+                  "title": "Zigbee2MQTT",
+                  "enum": [
+                    "zigbee2mqtt"
+                  ]
+                },
+                {
+                  "title": "deCONZ / Phoscon",
+                  "enum": [
+                    "deconz"
+                  ]
+                },
+                {
+                  "title": "Tuya Zigbee gateway",
+                  "enum": [
+                    "tuya"
+                  ]
+                },
+                {
+                  "title": "Tuya / Smart Life (local, incl. Zigbee via Tuya gateway)",
+                  "enum": [
+                    "tuya"
+                  ]
+                },
+                {
+                  "title": "Shelly",
+                  "enum": [
+                    "shelly"
+                  ]
+                },
+                {
+                  "title": "Tasmota",
+                  "enum": [
+                    "tasmota"
+                  ]
+                },
+                {
+                  "title": "Sonoff DIY / LAN mode",
+                  "enum": [
+                    "sonoff-diy"
+                  ]
+                },
+                {
+                  "title": "Generic MQTT",
+                  "enum": [
+                    "mqtt"
+                  ]
+                },
+                {
+                  "title": "Generic HTTP",
+                  "enum": [
+                    "http"
+                  ]
+                },
+                {
+                  "title": "BLE GATT write",
+                  "enum": [
+                    "gatt"
+                  ]
+                }
+              ]
+            },
+            "deviceId": {
+              "title": "Device ID",
+              "type": "string",
+              "description": "Zigbee2MQTT friendly name / IEEE address, deCONZ light id, Tuya device id, or Sonoff deviceid"
+            },
+            "stateProperty": {
+              "title": "State property",
+              "type": "string",
+              "placeholder": "state",
+              "description": "e.g. state, state_l1, state_l2 for multi-gang relays"
+            },
+            "onValue": {
+              "title": "ON value",
+              "type": "string",
+              "placeholder": "ON"
+            },
+            "offValue": {
+              "title": "OFF value",
+              "type": "string",
+              "placeholder": "OFF"
+            },
+            "useDeviceTimer": {
+              "title": "Send on_time to the device (hardware auto-off failsafe)",
+              "type": "boolean"
+            },
+            "host": {
+              "title": "Device IP / hostname",
+              "type": "string",
+              "description": "Tuya: leave blank to find the device on the LAN by its ID (survives DHCP address changes)"
+            },
+            "port": {
+              "title": "Port",
+              "type": "integer",
+              "placeholder": 8081
+            },
+            "channel": {
+              "title": "Relay / outlet number",
+              "type": "integer",
+              "description": "Shelly: 0-based. Tasmota: 1-based. Sonoff multi-channel: outlet 0-3 (blank for single)"
+            },
+            "generation": {
+              "title": "Shelly generation (if auto-detect fails)",
+              "type": "integer",
+              "placeholder": 1
+            },
+            "username": {
+              "title": "Device username",
+              "type": "string"
+            },
+            "password": {
+              "title": "Device password",
+              "type": "string"
+            },
+            "localKey": {
+              "title": "Tuya local key",
+              "type": "string",
+              "description": "For a Zigbee valve on a Tuya gateway: the GATEWAY's local key"
+            },
+            "cid": {
+              "title": "Zigbee sub-device node id (cid)",
+              "type": "string",
+              "description": "Only for Zigbee valves paired to a Tuya Zigbee gateway (e.g. QT-06Z). Device ID / IP / key are then the gateway's."
+            },
+            "invert": {
+              "title": "Reverse valve state",
+              "type": "boolean",
+              "description": "Turn on if water FLOWS when the device reports OFF. Flips what HOOBS/HomeKit show and what is sent, so the tile matches the water. Tuya: the plugin also holds the valve closed and re-closes it if it opens by itself. WARNING: no hardware failsafe when reversed - if HOOBS is down the valve can open when its own run timer ends."
+            },
+            "invertHoldMinutes": {
+              "title": "Reversed valve: device run length to hold it closed (minutes)",
+              "type": "integer"
+            },
+            "countdownScale": {
+              "title": "Countdown unit",
+              "type": "integer",
+              "oneOf": [
+                {
+                  "title": "seconds",
+                  "enum": [
+                    1
+                  ]
+                },
+                {
+                  "title": "minutes",
+                  "enum": [
+                    60
+                  ]
+                }
+              ]
+            },
+            "dp": {
+              "title": "Tuya switch DP",
+              "type": "integer",
+              "placeholder": 1
+            },
+            "countdownDp": {
+              "title": "Tuya countdown DP (hardware failsafe, optional)",
+              "type": "integer"
+            },
+            "tuyaVersion": {
+              "title": "Tuya protocol version",
+              "type": "string",
+              "placeholder": "3.3",
+              "oneOf": [
+                {
+                  "title": "3.1",
+                  "enum": [
+                    "3.1"
+                  ]
+                },
+                {
+                  "title": "3.3",
+                  "enum": [
+                    "3.3"
+                  ]
+                },
+                {
+                  "title": "3.4",
+                  "enum": [
+                    "3.4"
+                  ]
+                },
+                {
+                  "title": "3.5",
+                  "enum": [
+                    "3.5"
+                  ]
+                }
+              ]
+            },
+            "commandTopic": {
+              "title": "Command topic",
+              "type": "string"
+            },
+            "stateTopic": {
+              "title": "State topic (optional)",
+              "type": "string"
+            },
+            "stateJsonKey": {
+              "title": "State JSON key (optional)",
+              "type": "string"
+            },
+            "onUrl": {
+              "title": "ON URL",
+              "type": "string",
+              "description": "{seconds} and {minutes} are replaced with the run time"
+            },
+            "offUrl": {
+              "title": "OFF URL",
+              "type": "string"
+            },
+            "method": {
+              "title": "HTTP method",
+              "type": "string",
+              "oneOf": [
+                {
+                  "title": "GET",
+                  "enum": [
+                    "GET"
+                  ]
+                },
+                {
+                  "title": "POST",
+                  "enum": [
+                    "POST"
+                  ]
+                },
+                {
+                  "title": "PUT",
+                  "enum": [
+                    "PUT"
+                  ]
+                }
+              ]
+            },
+            "onBody": {
+              "title": "ON body (optional)",
+              "type": "string"
+            },
+            "offBody": {
+              "title": "OFF body (optional)",
+              "type": "string"
+            },
+            "statusUrl": {
+              "title": "Status URL (optional)",
+              "type": "string"
+            },
+            "statusJsonPath": {
+              "title": "Status JSON path",
+              "type": "string",
+              "placeholder": "relay.on"
+            },
+            "statusOnValue": {
+              "title": "Status value meaning ON",
+              "type": "string",
+              "placeholder": "true"
+            },
+            "address": {
+              "title": "Bluetooth MAC address",
+              "type": "string",
+              "placeholder": "a4:c1:38:xx:xx:xx"
+            },
+            "serviceUuid": {
+              "title": "GATT service UUID",
+              "type": "string"
+            },
+            "characteristicUuid": {
+              "title": "GATT write characteristic UUID",
+              "type": "string"
+            },
+            "onPayload": {
+              "title": "ON payload (hex)",
+              "type": "string",
+              "description": "Tokens: {s8} {s16be} {s16le} {s32be} {m8} {m16be} {m16le}"
+            },
+            "offPayload": {
+              "title": "OFF payload (hex)",
+              "type": "string"
+            },
+            "writeWithoutResponse": {
+              "title": "Write without response",
+              "type": "boolean"
+            },
+            "keepConnected": {
+              "title": "Keep BLE connection open",
+              "type": "boolean"
+            },
+            "notifyUuid": {
+              "title": "Notify characteristic UUID (optional, for state)",
+              "type": "string"
+            },
+            "stateOnPayload": {
+              "title": "Notify payload prefix meaning ON (hex)",
+              "type": "string"
+            },
+            "stateOffPayload": {
+              "title": "Notify payload prefix meaning OFF (hex)",
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "form": [
+    {
+      "type": "help",
+      "helpvalue": "<div class=\"alert alert-info\">Homebridge Smart Irrigation Sprinklers</div>"
+    },
+    {
+      "key": "name",
+      "type": "text"
+    },
+    {
+      "type": "section",
+      "title": "Primary Setup",
+      "expandable": true,
+      "expanded": false,
+      "items": [
+        {
+          "type": "section",
+          "items": [
+            "exposeControls"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "verbosed"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "masterDisable"
+          ]
+        },
+        {
+          "key": "recheckTime",
+          "type": "select",
+          "titleMap": [
+            {
+              "value": 15,
+              "name": "15 Minutes"
+            },
+            {
+              "value": 30,
+              "name": "30 Minutes"
+            },
+            {
+              "value": 60,
+              "name": "60 Minutes"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "cycles"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "sunriseOffset"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "lowThreshold"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "highThreshold"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "keyAPI"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "latitude"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "longitude"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "altitude"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Email Notifications Setup",
+      "expandable": true,
+      "expanded": false,
+      "items": [
+        {
+          "type": "section",
+          "items": [
+            "emailEnable"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "senderName"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "senderEmail"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "sendTo"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "smtpHost"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "smtpPort"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "portSecure"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "userID"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "userPwd"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Pushover Notifications Setup",
+      "expandable": true,
+      "expanded": false,
+      "items": [
+        {
+          "type": "section",
+          "items": [
+            "pushEnable"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "userPO"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "tokenPO"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "devicePO"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "priorityPO"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "soundPO"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Pushcut Notifications Setup",
+      "expandable": true,
+      "expanded": false,
+      "items": [
+        {
+          "type": "section",
+          "items": [
+            "pcEnable"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "pcKey"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "pcDevices"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "pcWeatherChecked"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "pcWeatherCheckedSound"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "pcWateringStart"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "pcWateringStartSound"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "pcWateringEnd"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "pcWateringEndSound"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Monthly Mean Daily Solar Radiation Data [kWh/day]",
+      "expandable": true,
+      "expanded": false,
+      "items": [
+        {
+          "type": "section",
+          "items": [
+            "JanRad"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "FebRad"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "MarRad"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "AprRad"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "MayRad"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "JunRad"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "JulRad"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "AugRad"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "SepRad"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "OctRad"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "NovRad"
+          ]
+        },
+        {
+          "type": "section",
+          "items": [
+            "DecRad"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Device Connections (Zigbee / MQTT)",
+      "expandable": true,
+      "expanded": false,
+      "items": [
+        "owmVersion",
+        "mqttUrl",
+        "mqttUser",
+        "mqttPass",
+        "z2mBaseTopic",
+        "deconzHost",
+        "deconzApiKey"
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Gateways",
+      "expandable": true,
+      "expanded": true,
+      "items": [
+        {
+          "key": "gateways",
+          "type": "tabarray",
+          "add": "Add gateway",
+          "remove": "Delete",
+          "title": "{{ value.name || 'Gateway ' + $index }}",
+          "items": [
+            {
+              "type": "section",
+              "title": "{{ value.name || 'Gateway ' + $index }}",
+              "expandable": false,
+              "items": [
+                "gateways[].name",
+                "gateways[].type",
+                {
+                  "key": "gateways[].deviceId",
+                  "condition": {
+                    "functionBody": "const g = (model.gateways || [])[arrayIndices] || {}; const t = g.type || 'tuya'; return t === 'tuya';"
+                  }
+                },
+                {
+                  "key": "gateways[].localKey",
+                  "condition": {
+                    "functionBody": "const g = (model.gateways || [])[arrayIndices] || {}; const t = g.type || 'tuya'; return t === 'tuya';"
+                  }
+                },
+                {
+                  "key": "gateways[].host",
+                  "condition": {
+                    "functionBody": "const g = (model.gateways || [])[arrayIndices] || {}; const t = g.type || 'tuya'; return t === 'tuya';"
+                  }
+                },
+                {
+                  "key": "gateways[].tuyaVersion",
+                  "condition": {
+                    "functionBody": "const g = (model.gateways || [])[arrayIndices] || {}; const t = g.type || 'tuya'; return t === 'tuya';"
+                  }
+                },
+                {
+                  "key": "gateways[].mqttUrl",
+                  "condition": {
+                    "functionBody": "const g = (model.gateways || [])[arrayIndices] || {}; const t = g.type || 'tuya'; return t === 'zigbee2mqtt' || t === 'mqtt';"
+                  }
+                },
+                {
+                  "key": "gateways[].mqttUser",
+                  "condition": {
+                    "functionBody": "const g = (model.gateways || [])[arrayIndices] || {}; const t = g.type || 'tuya'; return t === 'zigbee2mqtt' || t === 'mqtt';"
+                  }
+                },
+                {
+                  "key": "gateways[].mqttPass",
+                  "condition": {
+                    "functionBody": "const g = (model.gateways || [])[arrayIndices] || {}; const t = g.type || 'tuya'; return t === 'zigbee2mqtt' || t === 'mqtt';"
+                  }
+                },
+                {
+                  "key": "gateways[].z2mBaseTopic",
+                  "condition": {
+                    "functionBody": "const g = (model.gateways || [])[arrayIndices] || {}; const t = g.type || 'tuya'; return t === 'zigbee2mqtt';"
+                  }
+                },
+                {
+                  "key": "gateways[].deconzHost",
+                  "condition": {
+                    "functionBody": "const g = (model.gateways || [])[arrayIndices] || {}; const t = g.type || 'tuya'; return t === 'deconz';"
+                  }
+                },
+                {
+                  "key": "gateways[].deconzApiKey",
+                  "condition": {
+                    "functionBody": "const g = (model.gateways || [])[arrayIndices] || {}; const t = g.type || 'tuya'; return t === 'deconz';"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Devices",
+      "expandable": true,
+      "expanded": true,
+      "items": [
+        {
+          "key": "devices",
+          "type": "tabarray",
+          "add": "Add device",
+          "remove": "Delete",
+          "title": "{{ value.name || 'Device ' + $index }}",
+          "items": [
+            {
+              "type": "section",
+              "title": "{{ value.name || 'Device ' + $index }}",
+              "expandable": false,
+              "items": [
+                "devices[].name",
+                "devices[].gateway",
+                {
+                  "key": "devices[].cid",
+                  "condition": {
+                    "functionBody": "const d = (model.devices || [])[arrayIndices] || {}; const gw = !!(d.gateway && String(d.gateway).trim()); return gw;"
+                  }
+                },
+                {
+                  "key": "devices[].deviceId",
+                  "condition": {
+                    "functionBody": "const d = (model.devices || [])[arrayIndices] || {}; const gw = !!(d.gateway && String(d.gateway).trim()); return true;"
+                  }
+                },
+                "devices[].dp",
+                "devices[].countdownDp",
+                "devices[].countdownScale",
+                "devices[].invert",
+                {
+                  "key": "devices[].invertHoldMinutes",
+                  "condition": {
+                    "functionBody": "const d = (model.devices || [])[arrayIndices] || {}; const gw = !!(d.gateway && String(d.gateway).trim()); return d.invert === true;"
+                  }
+                },
+                {
+                  "key": "devices[].stateProperty",
+                  "condition": {
+                    "functionBody": "const d = (model.devices || [])[arrayIndices] || {}; const gw = !!(d.gateway && String(d.gateway).trim()); return gw || d.protocol === 'zigbee2mqtt';"
+                  }
+                },
+                {
+                  "key": "devices[].useDeviceTimer",
+                  "condition": {
+                    "functionBody": "const d = (model.devices || [])[arrayIndices] || {}; const gw = !!(d.gateway && String(d.gateway).trim()); return gw || d.protocol === 'zigbee2mqtt';"
+                  }
+                },
+                {
+                  "type": "section",
+                  "title": "Stand-alone device (no gateway)",
+                  "expandable": true,
+                  "expanded": false,
+                  "condition": {
+                    "functionBody": "const d = (model.devices || [])[arrayIndices] || {}; const gw = !!(d.gateway && String(d.gateway).trim()); return !gw;"
+                  },
+                  "items": [
+                    "devices[].type",
+                    "devices[].protocol",
+                    "devices[].localKey",
+                    "devices[].host",
+                    "devices[].tuyaVersion",
+                    "devices[].channel",
+                    "devices[].port",
+                    "devices[].generation",
+                    "devices[].username",
+                    "devices[].password",
+                    "devices[].onValue",
+                    "devices[].offValue",
+                    "devices[].commandTopic",
+                    "devices[].stateTopic",
+                    "devices[].stateJsonKey",
+                    "devices[].onUrl",
+                    "devices[].offUrl",
+                    "devices[].method",
+                    "devices[].onBody",
+                    "devices[].offBody",
+                    "devices[].statusUrl",
+                    "devices[].statusJsonPath",
+                    "devices[].statusOnValue",
+                    "devices[].address",
+                    "devices[].serviceUuid",
+                    "devices[].characteristicUuid",
+                    "devices[].onPayload",
+                    "devices[].offPayload",
+                    "devices[].writeWithoutResponse",
+                    "devices[].keepConnected",
+                    "devices[].notifyUuid",
+                    "devices[].stateOnPayload",
+                    "devices[].stateOffPayload"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "zones",
+      "type": "tabarray",
+      "maxItems": 16,
+      "add": "New",
+      "remove": "Delete",
+      "style": {
+        "remove": "btn-danger"
+      },
+      "title": "{{ value.zoneName || 'Zone ' + $index }}",
+      "items": [
+        "zones[].deviceName",
+        {
+          "type": "section",
+          "title": "Inline device (older setup - prefer the Devices section)",
+          "expandable": true,
+          "expanded": false,
+          "items": [
+            {
+              "key": "zones[].device.type"
+            },
+            {
+              "key": "zones[].device.protocol",
+              "title": "Zigbee integration",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='zigbee';"
+              },
+              "titleMap": [
+                {
+                  "value": "zigbee2mqtt",
+                  "name": "Zigbee2MQTT"
+                },
+                {
+                  "value": "deconz",
+                  "name": "deCONZ / Phoscon"
+                },
+                {
+                  "value": "tuya",
+                  "name": "Tuya Zigbee gateway (Tuya / Smart Life app, e.g. QT-06Z)"
+                }
+              ]
+            },
+            {
+              "key": "zones[].device.protocol",
+              "title": "WiFi integration",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='wifi';"
+              },
+              "titleMap": [
+                {
+                  "value": "tuya",
+                  "name": "Tuya / Smart Life (local, incl. Zigbee via Tuya gateway)"
+                },
+                {
+                  "value": "shelly",
+                  "name": "Shelly"
+                },
+                {
+                  "value": "tasmota",
+                  "name": "Tasmota"
+                },
+                {
+                  "value": "sonoff-diy",
+                  "name": "Sonoff DIY / LAN mode"
+                },
+                {
+                  "value": "mqtt",
+                  "name": "Generic MQTT"
+                },
+                {
+                  "value": "http",
+                  "name": "Generic HTTP"
+                }
+              ]
+            },
+            {
+              "key": "zones[].device.invert",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type && d.type!=='virtual';"
+              }
+            },
+            {
+              "key": "zones[].device.deviceId",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return (d.type==='zigbee' && (d.protocol||'zigbee2mqtt')==='zigbee2mqtt') || (d.type==='zigbee' && d.protocol==='deconz') || ((d.type==='wifi' && (d.protocol||'tuya')==='tuya') || (d.type==='zigbee' && d.protocol==='tuya')) || (d.type==='wifi' && d.protocol==='sonoff-diy');"
+              }
+            },
+            {
+              "key": "zones[].device.stateProperty",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='zigbee' && (d.protocol||'zigbee2mqtt')==='zigbee2mqtt';"
+              }
+            },
+            {
+              "key": "zones[].device.onValue",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return (d.type==='zigbee' && (d.protocol||'zigbee2mqtt')==='zigbee2mqtt') || (d.type==='wifi' && d.protocol==='mqtt');"
+              }
+            },
+            {
+              "key": "zones[].device.offValue",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return (d.type==='zigbee' && (d.protocol||'zigbee2mqtt')==='zigbee2mqtt') || (d.type==='wifi' && d.protocol==='mqtt');"
+              }
+            },
+            {
+              "key": "zones[].device.useDeviceTimer",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='zigbee' && (d.protocol||'zigbee2mqtt')==='zigbee2mqtt';"
+              }
+            },
+            {
+              "key": "zones[].device.host",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return (d.type==='wifi' && ['tuya','shelly','tasmota','sonoff-diy'].includes(d.protocol||'tuya')) || ((d.type==='wifi' && (d.protocol||'tuya')==='tuya') || (d.type==='zigbee' && d.protocol==='tuya'));"
+              }
+            },
+            {
+              "key": "zones[].device.localKey",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return ((d.type==='wifi' && (d.protocol||'tuya')==='tuya') || (d.type==='zigbee' && d.protocol==='tuya'));"
+              }
+            },
+            {
+              "key": "zones[].device.cid",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return ((d.type==='wifi' && (d.protocol||'tuya')==='tuya') || (d.type==='zigbee' && d.protocol==='tuya'));"
+              }
+            },
+            {
+              "key": "zones[].device.dp",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return ((d.type==='wifi' && (d.protocol||'tuya')==='tuya') || (d.type==='zigbee' && d.protocol==='tuya'));"
+              }
+            },
+            {
+              "key": "zones[].device.countdownDp",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return ((d.type==='wifi' && (d.protocol||'tuya')==='tuya') || (d.type==='zigbee' && d.protocol==='tuya'));"
+              }
+            },
+            {
+              "key": "zones[].device.countdownScale",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return ((d.type==='wifi' && (d.protocol||'tuya')==='tuya') || (d.type==='zigbee' && d.protocol==='tuya'));"
+              }
+            },
+            {
+              "key": "zones[].device.invertHoldMinutes",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return (((d.type==='wifi' && (d.protocol||'tuya')==='tuya') || (d.type==='zigbee' && d.protocol==='tuya'))) && d.invert === true;"
+              }
+            },
+            {
+              "key": "zones[].device.tuyaVersion",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return ((d.type==='wifi' && (d.protocol||'tuya')==='tuya') || (d.type==='zigbee' && d.protocol==='tuya'));"
+              }
+            },
+            {
+              "key": "zones[].device.channel",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='wifi' && ['shelly','tasmota','sonoff-diy'].includes(d.protocol);"
+              }
+            },
+            {
+              "key": "zones[].device.port",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='wifi' && d.protocol==='sonoff-diy';"
+              }
+            },
+            {
+              "key": "zones[].device.generation",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='wifi' && d.protocol==='shelly';"
+              }
+            },
+            {
+              "key": "zones[].device.username",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='wifi' && ['shelly','tasmota'].includes(d.protocol);"
+              }
+            },
+            {
+              "key": "zones[].device.password",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='wifi' && ['shelly','tasmota'].includes(d.protocol);"
+              }
+            },
+            {
+              "key": "zones[].device.commandTopic",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='wifi' && d.protocol==='mqtt';"
+              }
+            },
+            {
+              "key": "zones[].device.stateTopic",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='wifi' && d.protocol==='mqtt';"
+              }
+            },
+            {
+              "key": "zones[].device.stateJsonKey",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='wifi' && d.protocol==='mqtt';"
+              }
+            },
+            {
+              "key": "zones[].device.onUrl",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='wifi' && d.protocol==='http';"
+              }
+            },
+            {
+              "key": "zones[].device.offUrl",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='wifi' && d.protocol==='http';"
+              }
+            },
+            {
+              "key": "zones[].device.method",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='wifi' && d.protocol==='http';"
+              }
+            },
+            {
+              "key": "zones[].device.onBody",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='wifi' && d.protocol==='http';"
+              }
+            },
+            {
+              "key": "zones[].device.offBody",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='wifi' && d.protocol==='http';"
+              }
+            },
+            {
+              "key": "zones[].device.statusUrl",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='wifi' && d.protocol==='http';"
+              }
+            },
+            {
+              "key": "zones[].device.statusJsonPath",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='wifi' && d.protocol==='http';"
+              }
+            },
+            {
+              "key": "zones[].device.statusOnValue",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='wifi' && d.protocol==='http';"
+              }
+            },
+            {
+              "type": "help",
+              "helpvalue": "<p>Find the values below with <code>node bin/discover.js ble</code> on the HOOBS Pi.</p>",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='bluetooth';"
+              }
+            },
+            {
+              "key": "zones[].device.address",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='bluetooth';"
+              }
+            },
+            {
+              "key": "zones[].device.name",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='bluetooth';"
+              }
+            },
+            {
+              "key": "zones[].device.serviceUuid",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='bluetooth';"
+              }
+            },
+            {
+              "key": "zones[].device.characteristicUuid",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='bluetooth';"
+              }
+            },
+            {
+              "key": "zones[].device.onPayload",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='bluetooth';"
+              }
+            },
+            {
+              "key": "zones[].device.offPayload",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='bluetooth';"
+              }
+            },
+            {
+              "key": "zones[].device.writeWithoutResponse",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='bluetooth';"
+              }
+            },
+            {
+              "key": "zones[].device.keepConnected",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='bluetooth';"
+              }
+            },
+            {
+              "key": "zones[].device.notifyUuid",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='bluetooth';"
+              }
+            },
+            {
+              "key": "zones[].device.stateOnPayload",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='bluetooth';"
+              }
+            },
+            {
+              "key": "zones[].device.stateOffPayload",
+              "condition": {
+                "functionBody": "const d = (model.zones[arrayIndices] || {}).device || {}; return d.type==='bluetooth';"
+              }
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "title": "{{ value.zoneName || 'Zone ' + $index + ' Setup'}}",
+          "expandable": true,
+          "expanded": false,
+          "items": [
+            {
+              "type": "section",
+              "items": [
+                "zones[].zoneName"
+              ]
+            },
+            {
+              "type": "section",
+              "items": [
+                "zones[].enabled"
+              ]
+            },
+            {
+              "type": "section",
+              "items": [
+                "zones[].adaptive"
+              ]
+            },
+            {
+              "type": "section",
+              "items": [
+                "zones[].rainFactoring"
+              ]
+            },
+            {
+              "type": "section",
+              "items": [
+                {
+                  "type": "section",
+                  "items": [
+                    "zones[].defDuration"
+                  ]
+                },
+                {
+                  "type": "section",
+                  "items": [
+                    "zones[].maxDuration"
+                  ]
+                },
+                {
+                  "type": "section",
+                  "items": [
+                    "zones[].rainThreshold"
+                  ]
+                },
+                {
+                  "type": "section",
+                  "items": [
+                    "zones[].tweakFactor"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "items": [
+                {
+                  "type": "section",
+                  "items": [
+                    "zones[].dripLPH"
+                  ]
+                },
+                {
+                  "type": "section",
+                  "items": [
+                    "zones[].dripNos"
+                  ]
+                },
+                {
+                  "type": "section",
+                  "items": [
+                    "zones[].dripArea"
+                  ]
+                },
+                {
+                  "type": "section",
+                  "items": [
+                    "zones[].efficiency"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "items": [
+                {
+                  "type": "section",
+                  "items": [
+                    "zones[].cropCoef"
+                  ]
+                },
+                {
+                  "type": "section",
+                  "items": [
+                    "zones[].plantDensity"
+                  ]
+                },
+                {
+                  "type": "section",
+                  "items": [
+                    "zones[].expFactor"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "zones[].wateringWeekdays",
+              "inline": true,
+              "type": "checkboxes",
+              "titleMap": {
+                "Sunday": "Sunday",
+                "Monday": "Monday",
+                "Tuesday": "Tuesday",
+                "Wednesday": "Wednesday",
+                "Thursday": "Thursday",
+                "Friday": "Friday",
+                "Saturday": "Saturday"
+              }
+            },
+            {
+              "key": "zones[].wateringMonths",
+              "inline": true,
+              "type": "checkboxes",
+              "titleMap": {
+                "Jan": "Jan",
+                "Feb": "Feb",
+                "Mar": "Mar",
+                "Apr": "Apr",
+                "May": "May",
+                "Jun": "Jun",
+                "Jul": "Jul",
+                "Aug": "Aug",
+                "Sep": "Sep",
+                "Oct": "Oct",
+                "Nov": "Nov",
+                "Dec": "Dec"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

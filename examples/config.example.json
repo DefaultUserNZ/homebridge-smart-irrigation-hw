@@ -1,0 +1,80 @@
+{
+  "accessory": "SmartSprinklers",
+  "name": "Irrigation",
+  "latitude": -33.87,
+  "longitude": 151.21,
+  "altitude": 50,
+  "keyAPI": "YOUR-OPENWEATHERMAP-KEY",
+  "recheckTime": 15,
+  "cycles": 2,
+  "exposeControls": true,
+  "gateways": [
+    {
+      "name": "Tuya Zigbee Gateway",
+      "type": "tuya",
+      "deviceId": "bf0123456789abcdefgh01",
+      "localKey": "YOUR-GATEWAY-LOCAL-KEY",
+      "tuyaVersion": "3.3"
+    }
+  ],
+  "devices": [
+    {
+      "name": "Back Garden Valve",
+      "gateway": "Tuya Zigbee Gateway",
+      "cid": "a4c1380000000001",
+      "dp": 2,
+      "countdownDp": 104,
+      "countdownScale": 60,
+      "invert": false
+    },
+    {
+      "name": "Front Lawn Shelly",
+      "type": "wifi",
+      "protocol": "shelly",
+      "host": "192.168.1.60",
+      "channel": 0
+    }
+  ],
+  "zones": [
+    {
+      "zoneName": "Back Garden",
+      "deviceName": "Back Garden Valve",
+      "enabled": true,
+      "adaptive": true,
+      "rainFactoring": true,
+      "defDuration": 20,
+      "maxDuration": 30,
+      "rainThreshold": 2.5,
+      "tweakFactor": 100,
+      "dripLPH": 2,
+      "dripNos": 1,
+      "dripArea": 1,
+      "efficiency": 90,
+      "cropCoef": 0.5,
+      "plantDensity": 1,
+      "expFactor": 1,
+      "wateringMonths": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      "wateringWeekdays": ["Monday", "Wednesday", "Friday"]
+    },
+    {
+      "zoneName": "Front Lawn",
+      "deviceName": "Front Lawn Shelly",
+      "enabled": true,
+      "adaptive": true,
+      "rainFactoring": true,
+      "defDuration": 15,
+      "maxDuration": 25,
+      "rainThreshold": 2.5,
+      "tweakFactor": 100,
+      "dripLPH": 2,
+      "dripNos": 1,
+      "dripArea": 1,
+      "efficiency": 90,
+      "cropCoef": 0.5,
+      "plantDensity": 1,
+      "expFactor": 1,
+      "wateringMonths": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      "wateringWeekdays": ["Tuesday", "Thursday", "Saturday"]
+    }
+  ]
+}

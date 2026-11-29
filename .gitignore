@@ -1,0 +1,12 @@
+node_modules/
+*.tgz
+.DS_Store
+__pycache__/
+# never commit real configs - they hold local keys / API keys
+hoobs-smart-irrigation-config.json
+config-gateways-devices.json
+*.local.json
+devices.json
+snapshot.json
+tinytuya.json
+tuya-raw.json
