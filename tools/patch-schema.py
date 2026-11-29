@@ -219,5 +219,6 @@ def _strip_grid(x):
     elif isinstance(x, list):
         for v in x: _strip_grid(v)
 _strip_grid(form)
+s["footerDisplay"] = "Source and docs: https://github.com/DefaultUserNZ/homebridge-smart-irrigation-hw<br>Fork of homebridge-smart-irrigation by Mayank Tandon (MIT)."
 json.dump(s, open(p, 'w'), indent=2, ensure_ascii=False)
 print('ok', len(dev), 'device fields')

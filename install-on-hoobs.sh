@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-# Installs homebridge-smart-irrigation 2.0.0 over 1.7.2 in the HOOBS
+# For LOCAL BUILDS only (npm pack). Normal installs: HOOBS -> Add plugin ->
+# homebridge-smart-irrigation-connecteddevicehardware
+#
+# Installs a local build over homebridge-smart-irrigation 1.7.2 in the HOOBS
 # "smartirrigationbridge" bridge. Run on the Pi as the hoobs user:
 #   bash ~/install-on-hoobs.sh
 # Undo:  bash ~/install-on-hoobs.sh --rollback
@@ -7,7 +10,7 @@ set -euo pipefail
 
 BR=/var/lib/hoobs/smartirrigationbridge
 P=$BR/node_modules/homebridge-smart-irrigation
-PKG=~/homebridge-smart-irrigation-2.0.0.tgz
+PKG=$(ls -t ~/homebridge-smart-irrigation-connecteddevicehardware-*.tgz 2>/dev/null | head -1)
 BUILD=~/si-build
 OLD=~/smart-irrigation-1.7.2-plugin   # kept OUTSIDE node_modules so HOOBS can't load it twice
 
@@ -21,7 +24,7 @@ if [[ "${1:-}" == "--rollback" ]]; then
   exit 0
 fi
 
-[[ -f $PKG ]] || { echo "Missing $PKG - copy it over with scp first"; exit 1; }
+[[ -n "$PKG" && -f "$PKG" ]] || { echo "No ~/homebridge-smart-irrigation-connecteddevicehardware-*.tgz found - copy it over with scp first"; exit 1; }
 [[ -d $P ]]   || { echo "Plugin not found at $P"; exit 1; }
 echo "Current: $(grep '"version"' "$P/package.json")  owner: $(stat -c %U:%G "$P")"
 OWNER=$(stat -c %U:%G "$P")

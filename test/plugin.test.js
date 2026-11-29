@@ -71,7 +71,7 @@ const logs = []
 const mk = (lvl) => (...a) => logs.push(lvl + ' ' + format(...a))
 const log = Object.assign(mk('info'), { debug: mk('debug'), warn: mk('warn'), error: mk('error'), info: mk('info') })
 const shutdownCbs = []
-const api = { hap, user: { storagePath: () => storage }, registerAccessory: (p, n, C) => { Ctor = C }, on: (e, cb) => e === 'shutdown' && shutdownCbs.push(cb) }
+const api = { hap, user: { storagePath: () => storage }, registerAccessory: (a, b, c) => { Ctor = c || b }, on: (e, cb) => e === 'shutdown' && shutdownCbs.push(cb) }
 const plugin = (await import('../index.js')).default
 plugin(api)
 

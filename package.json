@@ -1,9 +1,9 @@
 {
   "private": false,
-  "displayName": "Homebridge Smart Irrigation",
-  "name": "homebridge-smart-irrigation",
+  "displayName": "Smart Irrigation (Connected Device Hardware)",
+  "name": "homebridge-smart-irrigation-connecteddevicehardware",
   "version": "2.0.0",
-  "description": "Adaptive (evapotranspiration) multi-zone irrigation for HomeKit that drives real valves: Zigbee (Zigbee2MQTT, deCONZ), WiFi (Tuya, Shelly, Tasmota, Sonoff DIY, MQTT, HTTP) or Bluetooth LE. Fork of homebridge-smart-irrigation 1.7.2.",
+  "description": "Climate-adaptive (evapotranspiration) multi-zone irrigation for HOOBS/Homebridge that drives real valves: Tuya Zigbee gateways, Zigbee2MQTT, deCONZ, Tuya WiFi, Shelly, Tasmota, Sonoff, MQTT, HTTP and Bluetooth LE. Fork of homebridge-smart-irrigation.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -21,7 +21,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.js",
-    "discover": "node bin/discover.js"
+    "discover": "node bin/discover.js",
+    "prepublishOnly": "npm test"
   },
   "keywords": [
     "homebridge-plugin",
@@ -50,7 +51,10 @@
     "tasmota",
     "sonoff",
     "bluetooth",
-    "ble"
+    "ble",
+    "tuya-zigbee",
+    "qt-06z",
+    "hoobs"
   ],
   "author": {
     "name": "Mayank Tandon"

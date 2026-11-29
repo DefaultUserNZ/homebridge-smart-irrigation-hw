@@ -1,7 +1,7 @@
 {
   "pluginAlias": "SmartSprinklers",
   "headerDisplay": "Homebridge plugin for climate based adaptive irrigation sprinkler control. Default [values][range] mentioned in description.",
-  "footerDisplay": "Please visit https://github.com/MTry/homebridge-smart-irrigation for more details.<br> Created by Mayank Tandon - @MTry",
+  "footerDisplay": "Source and docs: https://github.com/DefaultUserNZ/homebridge-smart-irrigation-hw<br>Fork of homebridge-smart-irrigation by Mayank Tandon (MIT).",
   "pluginType": "accessory",
   "singular": true,
   "schema": {

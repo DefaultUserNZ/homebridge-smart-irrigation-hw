@@ -59,7 +59,10 @@ async function sendEmail (transport, matter) {
 export default (homebridge) => {
   Service = homebridge.hap.Service
   Characteristic = homebridge.hap.Characteristic
-  homebridge.registerAccessory('homebridge-smart-irrigation', 'SmartSprinklers', SmartSprinklers)
+  // Identity comes from package.json; the accessory name stays 'SmartSprinklers' so
+  // configs from the original plugin work unchanged.
+  homebridge.registerAccessory('SmartSprinklers', SmartSprinklers)
+  // same folder as the original plugin, so saved switch states carry over
   cacheDirectory = homebridge.user.storagePath() + '/homebridge-smart-irrigation/storage'
 }
 

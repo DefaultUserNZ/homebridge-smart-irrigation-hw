@@ -1,8 +1,10 @@
-# homebridge-smart-irrigation-hw
+# homebridge-smart-irrigation-connecteddevicehardware
+
+[![npm](https://img.shields.io/npm/v/homebridge-smart-irrigation-connecteddevicehardware)](https://www.npmjs.com/package/homebridge-smart-irrigation-connecteddevicehardware) [![test](https://github.com/DefaultUserNZ/homebridge-smart-irrigation-hw/actions/workflows/test.yml/badge.svg)](https://github.com/DefaultUserNZ/homebridge-smart-irrigation-hw/actions/workflows/test.yml)
 
 **Climate-adaptive irrigation for HomeKit that drives real valves.** Zigbee, WiFi or Bluetooth valves, set up once and assigned to zones, controlled from HOOBS / Homebridge with weather-based (evapotranspiration) scheduling.
 
-> Fork of [homebridge-smart-irrigation](https://github.com/MTry/homebridge-smart-irrigation) 1.7.2 by Mayank Tandon (MIT). The scheduling and ETo maths are unchanged; the original only exposed *virtual* valves that you had to mirror with HomeKit automations. This version switches the hardware itself. The package keeps the original name and `SmartSprinklers` accessory, so it installs as a drop-in replacement and existing configs keep working.
+> Fork of [homebridge-smart-irrigation](https://github.com/MTry/homebridge-smart-irrigation) 1.7.2 by Mayank Tandon (MIT). The scheduling and ETo maths are unchanged; the original only exposed *virtual* valves that you had to mirror with HomeKit automations. This version switches the hardware itself. It keeps the original `SmartSprinklers` accessory name, so existing configs work unchanged.
 
 ## What's new in 2.0
 
@@ -89,15 +91,30 @@ node bin/discover.js test '<device json>' 5           # open a valve for 5 s
 
 Tuya gateways accept one local connection at a time, so run the tools while the bridge is stopped.
 
-## Installing on HOOBS
+## Installing
+
+**HOOBS:** Bridges → your bridge → *Add More Plugins* → search **`homebridge-smart-irrigation-connecteddevicehardware`** → install.
+**Homebridge UI:** Plugins → search the same name.
+**Command line:** `npm install -g homebridge-smart-irrigation-connecteddevicehardware`
+
+### Moving from the original `homebridge-smart-irrigation`
+
+Both plugins register the `SmartSprinklers` accessory, so **don't have both installed in the same bridge**.
+
+1. Copy your current plugin config (HOOBS: plugin → Configuration → *Enter Advanced Mode* → select all → copy) and keep it somewhere safe; uninstalling can remove it.
+2. Uninstall `homebridge-smart-irrigation` from the bridge.
+3. Install `homebridge-smart-irrigation-connecteddevicehardware` in the **same** bridge and paste your config back. Saved switch states (master / recheck) carry over.
+4. Add `gateways` / `devices` and a `deviceName` per zone, or keep inline `device` blocks.
+
+The HOOBS visual editor has trouble with lists of zones, gateways and devices (it can add empty entries), so use **Advanced Mode** for those sections and check each appears once before saving.
+
+### Local builds
 
 ```bash
-npm pack                                                   # -> homebridge-smart-irrigation-2.0.0.tgz
-scp homebridge-smart-irrigation-2.0.0.tgz install-on-hoobs.sh hoobs@<hoobs-ip>:~/
-ssh hoobs@<hoobs-ip> 'bash ~/install-on-hoobs.sh'         # backs up, builds, swaps in; --rollback restores 1.7.2
+npm pack                                                         # -> homebridge-smart-irrigation-connecteddevicehardware-<version>.tgz
+scp homebridge-smart-irrigation-connecteddevicehardware-*.tgz install-on-hoobs.sh hoobs@<hoobs-ip>:~/
+ssh hoobs@<hoobs-ip> 'bash ~/install-on-hoobs.sh'               # backs up, builds, swaps in; --rollback restores 1.7.2
 ```
-
-Then restart the bridge. The HOOBS visual editor has trouble with lists of zones, gateways and devices (it can add empty entries), so use **Advanced Mode** for those sections and check each appears once before saving.
 
 ## Development
 

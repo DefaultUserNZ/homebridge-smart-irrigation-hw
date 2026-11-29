@@ -3,6 +3,8 @@ All meaningful changes will be logged here.
 
 ## **2.0.0 [2026-11] - real valve control**
 
+Published as `homebridge-smart-irrigation-connecteddevicehardware` (the original package name belongs to its author). Accessory name `SmartSprinklers` unchanged.
+
 ### *Added:*
 - Real device drivers: Tuya (local, incl. Zigbee sub-devices behind a Tuya gateway), Zigbee2MQTT, deCONZ, Shelly, Tasmota, Sonoff DIY, generic MQTT / HTTP, Bluetooth LE GATT.
 - `gateways` / `devices` registry: zones pick a device by name; devices on one Tuya gateway share its connection.

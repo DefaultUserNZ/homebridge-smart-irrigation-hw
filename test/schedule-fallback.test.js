@@ -27,7 +27,7 @@ const logs = []
 const mk = l => (...a) => logs.push(l + ' ' + format(...a))
 const log = Object.assign(mk('info'), { debug: () => {}, warn: mk('warn'), error: mk('error'), info: mk('info') })
 let Ctor
-const api = { hap, user: { storagePath: () => fs.mkdtempSync(path.join(os.tmpdir(), 'si-')) }, registerAccessory: (p, n, C) => { Ctor = C }, on: () => {} }
+const api = { hap, user: { storagePath: () => fs.mkdtempSync(path.join(os.tmpdir(), 'si-')) }, registerAccessory: (a, b, c) => { Ctor = c || b }, on: () => {} }
 ;(await import('../index.js')).default(api)
 
 after(() => { srv.close(); setTimeout(() => process.exit(0), 50).unref() })
